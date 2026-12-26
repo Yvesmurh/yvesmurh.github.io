@@ -189,10 +189,12 @@ description: Portfolio of Yves Murhabazi, Computer Science student working on da
         </article>
     </section>
 
-    <!-- JOURNEY SECTION -->
-    <section class="journey" id="journey">
+    <!-- JOURNEY + BLOG SECTION (latest posts, filled from _posts/) -->
+    <section class="blog" id="blog">
         <h2 data-i18n="journey.title" class="section-title">My Journey</h2>
         <p data-i18n="journey.sub" class="section-sub">My story , few things that drives me.</p>
+        {% include post-list.html limit=3 %}
+        <p class="blog-all"><a href="/blog/" class="btn btn-secondary" data-i18n="blog.all">See all posts</a></p>
         <div class="info-grid three">
             <article class="info-card stacked">
                 <i class="fa-solid fa-route info-icon"></i>
@@ -210,14 +212,6 @@ description: Portfolio of Yves Murhabazi, Computer Science student working on da
                 <p data-i18n="journey.3text">I serve as an IEEE TechX Ambassador 2025 with the Makerere University student branch and volunteer with the IEEE branch at ISBAT University. 2026</p>
             </article>
         </div>
-    </section>
-
-    <!-- BLOG SECTION (latest posts, filled from _posts/) -->
-    <section class="blog" id="blog">
-        <h2 class="section-title">Blog</h2>
-        <p class="section-sub" data-i18n="blog.sub">Stories and things I learn along the way.</p>
-        {% include post-list.html limit=3 %}
-        <p class="blog-all"><a href="/blog/" class="btn btn-secondary" data-i18n="blog.all">See all posts</a></p>
     </section>
 
     <!-- CONTACT SECTION -->
