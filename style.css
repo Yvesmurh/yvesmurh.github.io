@@ -28,7 +28,6 @@
   --glass: #161B22;
   --sky: #58B7F5;
   --sun: #F7D618;
-  --red: #CE1021;
 }
 
 
@@ -1241,6 +1240,10 @@ html[lang="fr"] .post-item:not(.in-fr) {
   font-size: 0.9rem;
 }
 
+.blog .info-grid {
+  margin-top: 60px;
+}
+
 .blog-all {
   margin-top: 45px;
   text-align: center;
@@ -1422,12 +1425,7 @@ html[lang="fr"] .post-item:not(.in-fr) {
     flex-shrink: 0;
     width: 124px;
     height: 124px;
-    padding: 4px;
-    border: 0;
-    /* the three colours of the Congolese flag */
-    background: conic-gradient(from 210deg, var(--sky) 0 50%, var(--sun) 50% 62%, var(--red) 62% 100%);
   }
-  .profile-container img { border: 4px solid var(--bg-color); }
   .float { animation: none; }
   .location { margin: 0; line-height: 1.6; }
   .location > span { display: inline; }
@@ -1483,7 +1481,7 @@ html[lang="fr"] .post-item:not(.in-fr) {
   i.project-icon { width: 45px; height: 45px; font-size: 1.1rem; }
   .project-points { margin: 22px 0; }
   .project-links { display: grid; margin-top: 22px; gap: 10px; }
-  .journey .info-grid { gap: 12px; }
+  .blog .info-grid { gap: 12px; margin-top: 40px; }
   .info-card { border-radius: 18px; }
   .contact-container { gap: 34px; }
   .contact-info { gap: 16px; text-align: left; }
