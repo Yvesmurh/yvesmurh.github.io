@@ -1,0 +1,23 @@
+{%- comment -%}
+  Lists posts, newest first. Each visitor sees a post in their language when it exists,
+  and in its original language when it has not been translated.
+  include.limit = how many to show per language.
+{%- endcomment -%}
+{%- assign limit = include.limit | default: 1000 -%}
+{%- assign n_en = 0 -%}{%- assign n_fr = 0 -%}
+<div class="post-list">
+{%- for post in site.posts -%}
+  {%- assign translated = false -%}
+  {%- if post.ref -%}{%- for p in site.posts -%}{%- if p.ref == post.ref and p.lang != post.lang -%}{%- assign translated = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+  {%- assign show = "" -%}
+  {%- if post.lang == "en" or translated == false -%}{%- assign n_en = n_en | plus: 1 -%}{%- if n_en <= limit -%}{%- assign show = show | append: " in-en" -%}{%- endif -%}{%- endif -%}
+  {%- if post.lang == "fr" or translated == false -%}{%- assign n_fr = n_fr | plus: 1 -%}{%- if n_fr <= limit -%}{%- assign show = show | append: " in-fr" -%}{%- endif -%}{%- endif -%}
+  {%- if show != "" %}
+  <a class="post-item{{ show }}" href="{{ post.url }}" lang="{{ post.lang }}">
+    {% include post-meta.html post=post %}
+    <h3>{{ post.title | escape }}</h3>
+    <p>{{ post.description | escape }}</p>
+  </a>
+  {%- endif -%}
+{%- endfor %}
+</div>

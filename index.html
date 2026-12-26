@@ -1,75 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Yves Murhabazi, Computer Science student working on data science and software engineering for African communities.">
-    <meta name="keywords" content="Yves Murhabazi, Computer Science, Data Science, Software Engineering, ISBAT University, Kampala">
-    <meta name="author" content="Yves Murhabazi">
-
-    <title>Yves Murhabazi's Home. </title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
-</head>
-    <!-- NAVBAR -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">My_home</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#learning">Learning</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
-
+---
+layout: default
+title: "Yves Murhabazi's Home."
+description: Portfolio of Yves Murhabazi, Computer Science student working on data science and software engineering for African communities.
+---
     <!-- HERO SECTION -->
     <section class="hero" id="home">
         <div class="hero-left">
             <p class="greeting"></p>
-            <span>Hi Hi Hi! nice meeting you....</span>
+            <span data-i18n="hero.hi">Hi Hi Hi! nice meeting you....</span>
             <h1> Yves Murhabazi </h1>
-            <span>By True name: NTAKOBAJIRA MURHABAZI Yves.</span> 
+            <span data-i18n="hero.name">By True name: NTAKOBAJIRA MURHABAZI Yves.</span> 
             <h2><span id="typing"></span></h2>
             <blockquote class="philosophy-quote">
-                "Balance is the key! <br> Anything, no matter how good, can become harmful when taken to excess."
-                <span>My philosophy</span>
+                <p data-i18n="hero.quote">"Balance is the key! <br> Anything, no matter how good, can become harmful when taken to excess."</p>
+                <span data-i18n="hero.quoteBy">My philosophy</span>
             </blockquote>
             <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">See My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                <a href="#projects" class="btn btn-primary" data-i18n="hero.work">See My Work</a>
+                <a href="#contact" class="btn btn-secondary" data-i18n="hero.contact">Get in Touch</a>
             </div>
         </div>
         <div class="hero-right">
             <div class="profile-container">
-                <img src="image/portrait.jpeg" alt="Portrait of Yves Murhabazi in a navy suit and blue tie">
+                <img src="/image/portrait-web.jpg" width="1000" height="1382" data-i18n-alt="hero.alt" alt="Portrait of Yves Murhabazi in a navy suit and blue tie">
             </div>
             <p class="location">
                 <i class="fa-solid fa-location-dot"></i>
-                Kampala, Uganda
-                <a href="http://www.linkedin.com/in/yvesmurhabazi" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/Yvesmurh" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="https://x.com/Yves9874" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
-                <a href="https://www.instagram.com/ymurhabazi" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <span data-i18n="place">Kampala, Uganda</span>
+                {% include socials.html %}
             </p>
         </div>
     </section>
 
     <!-- ABOUT SECTION -->
     <section class="about" id="about">
-        <h2 class="section-title">About Me</h2>
+        <h2 data-i18n="about.title" class="section-title">About Me</h2>
         <div class="about-container">
             <div class="about-text">
-                <p>
+                <p data-i18n="about.text">
                 A young Congolese from Bukavu, DRC, on a journey towards the African dream.
 
                 i'm passionate about Data, i'm interested in using data science and 
@@ -82,26 +50,26 @@
                 as I believe understanding human behaviour is essential to understanding myself.
                 </p>
                 <blockquote class="philosophy-quote">
-                    "The major key to your better future is you." — Jim Rohn"
-                    <span> A quote I live by </span>
+                    <p data-i18n="about.quote">"The major key to your better future is you." — Jim Rohn</p>
+                    <span data-i18n="about.quoteBy"> A quote I live by </span>
                 </blockquote>
             </div>
             <div class="about-stats">
                 <div class="stat-card">
                     <h3>BsCS</h3>
-                    <p>Computer Science at ISBAT University</p>
+                    <p data-i18n="stat.degree">Computer Science at ISBAT University</p>
                 </div>
                 <div class="stat-card">
                     <h3>4</h3>
-                    <p>Online courses taken or <br> in progress</p>
+                    <p data-i18n="stat.courses">Online courses taken or <br> in progress</p>
                 </div>
                 <div class="stat-card">
                     <h3>6</h3>
-                    <p>communities aggangement and exploration </p>
+                    <p data-i18n="stat.communities">communities aggangement and exploration </p>
                 </div>
                 <div class="stat-card">
-                    <h3>Skills</h3>
-                    <p>unlimited!</p>
+                    <h3 data-i18n="stat.skills">Skills</h3>
+                    <p data-i18n="stat.unlimited">unlimited!</p>
                 </div>
             </div>
         </div>
@@ -109,17 +77,17 @@
 
     <!-- EDUCATION SECTION -->
     <section class="education" id="education">
-        <h2 class="section-title">Education</h2>
-        <p class="section-sub"> Where i have spent majority of my living time so far. </p>
+        <h2 data-i18n="edu.title" class="section-title">Education</h2>
+        <p data-i18n="edu.sub" class="section-sub"> Where i have spent majority of my living time so far. </p>
         <div class="edu-layout">
-            <img class="edu-photo" src="image/4.jpeg" alt="a computer with studying whatever. ">
+            <img class="edu-photo" src="/image/4.jpeg" loading="lazy" data-i18n-alt="edu.alt" alt="a computer with studying whatever. ">
             <div class="info-grid single">
                 <article class="info-card">
                     <i class="fa-solid fa-graduation-cap info-icon"></i>
                     <div>
-                        <h3>Computer Science, BsCS</h3>
+                        <h3 data-i18n="edu.cs">Computer Science, BsCS</h3>
                         <p class="where">ISBAT University, Kampala</p>
-                        <p class="when">2026 - Present</p>
+                        <p class="when" data-i18n="learn.now">2026 - Present</p>
                     </div>
                 </article>
                 <article class="info-card">
@@ -133,8 +101,8 @@
                 <article class="info-card">
                     <i class="fa-solid fa-building-columns info-icon"></i>
                     <div>
-                        <h3>Business and Management, Secondary</h3>
-                        <p class="where">EDAP/ISP Bukavu, Democratic Republic of Congo</p>
+                        <h3 data-i18n="edu.business">Business and Management, Secondary</h3>
+                        <p data-i18n="edu.where3" class="where">EDAP/ISP Bukavu, Democratic Republic of Congo</p>
                         <p class="when">2018 - 2024</p>
                     </div>
                 </article>
@@ -144,39 +112,39 @@
 
     <!-- SELF-TEACHING SECTION -->
     <section class="learning" id="learning">
-        <h2 class="section-title">Self-Teaching</h2>
-        <p class="section-sub">Where curiosity has taken me, (buyuwayi mingi) as we say home, </p>
+        <h2 data-i18n="learn.title" class="section-title">Self-Teaching</h2>
+        <p data-i18n="learn.sub" class="section-sub">Where curiosity has taken me, (buyuwayi mingi) as we say home, </p>
         <div class="info-grid two">
             <article class="info-card">
                 <i class="fa-solid fa-terminal info-icon"></i>
                 <div>
-                    <h3>CS50: Introduction to Computer Science</h3>
-                    <p class="where">Harvard University (online)</p>
+                    <h3 data-i18n="learn.cs50">CS50: Introduction to Computer Science</h3>
+                    <p data-i18n="learn.harvard" class="where">Harvard University (online)</p>
                     <p class="when">2025 - 2026</p>
                 </div>
             </article>
             <article class="info-card">
                 <i class="fa-solid fa-square-root-variable info-icon"></i>
                 <div>
-                    <h3>AP / College Calculus BC</h3>
-                    <p class="where">Khan Academy (online)</p>
-                    <p class="when">2026 - didn't finish it but learnt quite useful things.</p>
+                    <h3 data-i18n="learn.calc">AP / College Calculus BC</h3>
+                    <p data-i18n="learn.khan" class="where">Khan Academy (online)</p>
+                    <p data-i18n="learn.calcWhen" class="when">2026 - didn't finish it but learnt quite useful things.</p>
                 </div>
             </article>
             <article class="info-card">
                 <i class="fa-solid fa-chart-line info-icon"></i>
                 <div>
-                    <h3>Linear Algebra for Machine Learning and Data Science</h3>
-                    <p class="where">DeepLearning.AI, Coursera (online)</p>
-                    <p class="when">2026 - Present</p>
+                    <h3 data-i18n="learn.algebra">Linear Algebra for Machine Learning and Data Science</h3>
+                    <p data-i18n="learn.coursera" class="where">DeepLearning.AI, Coursera (online)</p>
+                    <p class="when" data-i18n="learn.now">2026 - Present</p>
                 </div>
             </article>
             <article class="info-card">
                 <i class="fa-solid fa-sitemap info-icon"></i>
                 <div>
-                    <h3>Master the Coding Interview: Data Structures + Algorithms</h3>
-                    <p class="where">ZeroToMastery, Udemy (online)</p>
-                    <p class="when">2026 - Present</p>
+                    <h3 data-i18n="learn.dsa">Master the Coding Interview: Data Structures + Algorithms</h3>
+                    <p data-i18n="learn.udemy" class="where">ZeroToMastery, Udemy (online)</p>
+                    <p class="when" data-i18n="learn.now">2026 - Present</p>
                 </div>
             </article>
         </div>
@@ -184,115 +152,78 @@
 
     <!-- PROJECTS SECTION -->
     <section class="portfolio" id="projects">
-        <h2 class="section-title">Projects</h2>
-        <p class="section-sub">Data, code and the tools i used to play with.</p>
+        <h2 data-i18n="proj.title" class="section-title">Projects</h2>
+        <p data-i18n="proj.sub" class="section-sub">Data, code and the tools i used to play with.</p>
         <article class="project-card">
             <div class="project-head">
                 <i class="fa-solid fa-chart-column project-icon"></i>
                 <div>
-                    <h3>Exetat: DRC National Exam Results Analysis</h3>
-                    <p class="project-tag">Personal project &middot; Data engineering &amp; analytics</p>
+                    <h3 data-i18n="proj.name">Exetat: DRC National Exam Results Analysis</h3>
+                    <p data-i18n="proj.tag" class="project-tag">Personal project &middot; Data engineering &amp; analytics</p>
                 </div>
             </div>
-            <p>
+            <p data-i18n="proj.text">
                 Exetat-analysis is an end-to-end data platform that makes results from the
                 Democratic Republic of the Congo's National State Examination (Examen d'État)
                 easier to access and analyse.
             </p>
             <div class="project-points">
                 <div>
-                    <h4>The problem</h4>
-                    <p>Data transparancy ,Official results were published as government PDF reports, which are hard to search, compare or analyse.</p>
+                    <h4 data-i18n="proj.problem">The problem</h4>
+                    <p data-i18n="proj.problemText">Data transparancy ,Official results were published as government PDF reports, which are hard to search, compare or analyse.</p>
                 </div>
                 <div>
-                    <h4>The approach</h4>
-                    <p>Extract the tables from the PDFs using Python regular expression and pdf plumber,
+                    <h4 data-i18n="proj.approach">The approach</h4>
+                    <p data-i18n="proj.approachText">Extract the tables from the PDFs using Python regular expression and pdf plumber,
                      organise them in a relational MySQL database, and present them through an interactive analytics dashboard using dash and plotly..</p>
                 </div>
             </div>
             <div>
-                <h5>tools & libraries used . </h5>
-                <p>Python, Mysql, SQL , Json, pdfplumber, Regex, Plotly and Dash , panda. </p>
+                <h5 data-i18n="proj.tools">tools & libraries used . </h5>
+                <p data-i18n="proj.toolsText">Python, Mysql, SQL , Json, pdfplumber, Regex, Plotly and Dash , panda. </p>
             </div>
             <div class="project-links">
-                <a href="https://github.com/Yvesmurh/exetat_analysis" class="btn btn-primary" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Explore project.</a>
-                <a href="https://exetat-analysis.duckdns.org/" class="btn btn-primary" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> live demo.</a>
+                <a href="https://github.com/Yvesmurh/exetat_analysis" class="btn btn-primary" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> <span data-i18n="proj.code">Explore project.</span></a>
+                <a href="https://exetat-analysis.duckdns.org/" class="btn btn-primary" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> <span data-i18n="proj.demo">live demo.</span></a>
             </div>
         </article>
     </section>
 
     <!-- JOURNEY SECTION -->
     <section class="journey" id="journey">
-        <h2 class="section-title">My Journey</h2>
-        <p class="section-sub">My story , few things that drives me.</p>
+        <h2 data-i18n="journey.title" class="section-title">My Journey</h2>
+        <p data-i18n="journey.sub" class="section-sub">My story , few things that drives me.</p>
         <div class="info-grid three">
-<!--            <article class="info-card stacked">
-                <i class="fa-solid fa-route info-icon"></i>
-               <h3>Where it all started .</h3>                        
-                <p>
-                    Some might expect me to start my story from the day I was born,
-                    but I would rather start from the day I realized that the
-                    impossible might actually be possible.
-                
-                    <br><br>
-                
-                    September 6, 2022. Someone I looked up to a lot at the time
-                    said something that would stay with me:
-                
-                    <em>"Yves, ni fikishiye valiser yangu ku barabara."</em>
-                
-                    In English: "Yves, can you help me carry my suitcase to the road?"
-                
-                    <br><br>
-                
-                    He was leaving to continue his career in London, England.
-                    And coming from a small town as Bukavu, that moment meant
-                    more to me than I could explain. It was as if someone had
-                    just shown me that the dreams I thought were out of reach
-                    were actually possible.
-                
-                    <br><br>
-                
-                    I remember thinking, "Damn, so it really is possible."
-                
-                    <br><br>
-                
-                    That was when something changed in me. I started taking
-                    my education more seriously, challenging myself, and
-                    pushing to see just how far I could go. I wanted to see
-                    whether I could become one of the best students in my class.
-                
-                    <br><br>
-                
-                    In August 2024, I completed my secondary education with
-                    67% at the EXETAT. Although I had set my sights on 70%, I didn't quite
-                    get there. Still, that result was only one part of a much
-                    bigger journey.
-                </p>
-            </article>
-        --> 
             <article class="info-card stacked">
                 <i class="fa-solid fa-route info-icon"></i>
-                <h3>From business to code</h3>
-                <p>I studied Business and Management in Bukavu before moving into Computer Science in Kampala.</p>
+                <h3 data-i18n="journey.1">From business to code</h3>
+                <p data-i18n="journey.1text">I studied Business and Management in Bukavu before moving into Computer Science in Kampala.</p>
             </article>
             <article class="info-card stacked">
                 <i class="fa-solid fa-book-open info-icon"></i>
-                <h3>Learning without a classroom</h3>
-                <p>I completed Harvard's CS50 online and keep learning on my own, because self-education compounds.</p>
+                <h3 data-i18n="journey.2">Learning without a classroom</h3>
+                <p data-i18n="journey.2text">I completed Harvard's CS50 online and keep learning on my own, because self-education compounds.</p>
             </article>
             <article class="info-card stacked">
                 <i class="fa-solid fa-people-group info-icon"></i>
-                <h3>Part of a community</h3>
-                <p>I serve as an IEEE TechX Ambassador 2025 with the Makerere University student branch and volunteer with the IEEE branch at ISBAT University. 2026</p>
+                <h3 data-i18n="journey.3">Part of a community</h3>
+                <p data-i18n="journey.3text">I serve as an IEEE TechX Ambassador 2025 with the Makerere University student branch and volunteer with the IEEE branch at ISBAT University. 2026</p>
             </article>
         </div>
     </section>
 
+    <!-- BLOG SECTION (latest posts, filled from _posts/) -->
+    <section class="blog" id="blog">
+        <h2 class="section-title">Blog</h2>
+        <p class="section-sub" data-i18n="blog.sub">Stories and things I learn along the way.</p>
+        {% include post-list.html limit=3 %}
+        <p class="blog-all"><a href="/blog/" class="btn btn-secondary" data-i18n="blog.all">See all posts</a></p>
+    </section>
+
     <!-- CONTACT SECTION -->
     <section class="contact" id="contact">
-        <h2 class="section-title">Contact Me</h2>
-        <p class="section-sub">Reach out if you want to be part of my journey. Beyond limit.</p>
+        <h2 data-i18n="contact.title" class="section-title">Contact Me</h2>
+        <p data-i18n="contact.sub" class="section-sub">Reach out if you want to be part of my journey. Beyond limit.</p>
         <div class="contact-container">
             <div class="contact-info">
                 <div>
@@ -305,54 +236,22 @@
                 </div>
                 <div>
                     <i class="fa-brands fa-whatsapp"></i>
-                    <a href="https://wa.me/256706521584" target="_blank" rel="noopener">Message on WhatsApp</a>
+                    <a href="https://wa.me/256706521584" target="_blank" rel="noopener" data-i18n="contact.whatsapp">Message on WhatsApp</a>
                 </div>
                 <div>
                     <i class="fa-solid fa-location-dot"></i>
-                    Kampala, Uganda
+                    <span data-i18n="place">Kampala, Uganda</span>
                 </div>
                 <div class="socials">
-                    <a href="http://www.linkedin.com/in/yvesmurhabazi" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://github.com/Yvesmurh" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://x.com/Yves9874" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/ymurhabazi" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    {% include socials.html %}
                 </div>
             </div>
             <form class="contact-form" action="mailto:yvesmurh2023@gmail.com" method="post" enctype="text/plain">
-                <input type="text" name="name" placeholder="Name" required>
-                <input type="email" name="email" placeholder="Email" required>
-                <input type="text" name="subject" placeholder="Subject" required>
-                <textarea name="message" placeholder="Message" rows="6" required></textarea>
-                <button type="submit" class="btn btn-primary">Send Message</button>
+                <input type="text" name="name" placeholder="Name" aria-label="Name" data-i18n-placeholder="contact.name" required>
+                <input type="email" name="email" placeholder="Email" aria-label="Email" data-i18n-placeholder="contact.email" required>
+                <input type="text" name="subject" placeholder="Subject" aria-label="Subject" data-i18n-placeholder="contact.subject" required>
+                <textarea name="message" placeholder="Message" aria-label="Message" data-i18n-placeholder="contact.message" rows="6" required></textarea>
+                <button type="submit" class="btn btn-primary" data-i18n="contact.send">Send Message</button>
             </form>
         </div>
     </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-logo">Yves Murhabazi</div>
-        <div class="footer-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#learning">Learning</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <div class="footer-socials">
-            <a href="http://www.linkedin.com/in/yvesmurhabazi" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/Yvesmurh" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://x.com/Yves9874" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
-            <a href="https://www.instagram.com/ymurhabazi" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        </div>
-        <p>© 2026 Yves Murhabazi. All rights reserved.</p>
-    </footer>
-
-    <!-- BACK TO TOP BUTTON -->
-    <button id="backToTop">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-    <script src="script.js"></script>
-</body>
-</html>
