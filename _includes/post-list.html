@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- assign limit = include.limit | default: 1000 -%}
 {%- assign n_en = 0 -%}{%- assign n_fr = 0 -%}
-<div class="post-list">
+<div class="info-grid three post-list">
 {%- for post in site.posts -%}
   {%- assign translated = false -%}
   {%- if post.ref -%}{%- for p in site.posts -%}{%- if p.ref == post.ref and p.lang != post.lang -%}{%- assign translated = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
@@ -13,10 +13,11 @@
   {%- if post.lang == "en" or translated == false -%}{%- assign n_en = n_en | plus: 1 -%}{%- if n_en <= limit -%}{%- assign show = show | append: " in-en" -%}{%- endif -%}{%- endif -%}
   {%- if post.lang == "fr" or translated == false -%}{%- assign n_fr = n_fr | plus: 1 -%}{%- if n_fr <= limit -%}{%- assign show = show | append: " in-fr" -%}{%- endif -%}{%- endif -%}
   {%- if show != "" %}
-  <a class="post-item{{ show }}" href="{{ post.url }}" lang="{{ post.lang }}">
-    {% include post-meta.html post=post %}
+  <a class="info-card stacked post-item{{ show }}" href="{{ post.url }}" lang="{{ post.lang }}">
+    <i class="fa-solid fa-pen-nib info-icon"></i>
     <h3>{{ post.title | escape }}</h3>
     <p>{{ post.description | escape }}</p>
+    {% include post-meta.html post=post %}
   </a>
   {%- endif -%}
 {%- endfor %}
