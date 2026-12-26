@@ -1,0 +1,11 @@
+# GitHub Pages builds the site with Jekyll and reads this file automatically.
+title: Yves Murhabazi
+url: https://yvesmurh.github.io
+permalink: /blog/:title/
+exclude: [README.md, "old home page"]
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      lang: en

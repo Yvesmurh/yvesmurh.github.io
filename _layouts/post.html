@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<main class="post">
+    <a class="post-back" href="/blog/"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="blog.back">All posts</span></a>
+    <article lang="{{ page.lang }}">
+        <h1>{{ page.title | escape }}</h1>
+        {% include post-meta.html post=page %}
+        <div class="post-body">
+            {{ content }}
+        </div>
+    </article>
+    <div class="post-end">
+        <p data-i18n="blog.reply">Did this speak to you? I'd like to hear from you.</p>
+        <a class="btn btn-primary" href="/#contact" data-i18n="hero.contact">Get in Touch</a>
+    </div>
+</main>

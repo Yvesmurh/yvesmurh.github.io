@@ -1,23 +1,4 @@
 /* ===================================
-   LOADER
-=================================== */
-
-window.addEventListener("load", () => {
-
-    const loader = document.querySelector(".loader");
-
-    loader.style.opacity = "0";
-
-    loader.style.visibility = "hidden";
-
-});
-
-
-
-
-/* ===================================
-   TYPING EFFECT
-/* ===================================
      script.js — cleaned & style50-formatted
      - consistent 2-space indentation
      - guard clauses for DOM access
@@ -25,6 +6,66 @@ window.addEventListener("load", () => {
 =================================== */
 
 'use strict';
+
+/* -----------------------------------
+     LANGUAGE (English is in the HTML, French is in fr.js)
+----------------------------------- */
+const I18N_ATTRIBUTES = { i18nAlt: 'alt', i18nPlaceholder: 'placeholder', i18nAria: 'aria-label' };
+const translatable = [];
+
+// Remember the English text of every translatable element, so we can switch back.
+document.querySelectorAll('[data-i18n]').forEach(el => {
+    translatable.push({ key: el.dataset.i18n, english: el.innerHTML, set: v => { el.innerHTML = v; } });
+});
+Object.entries(I18N_ATTRIBUTES).forEach(([dataName, attribute]) => {
+    const selector = `[data-${dataName.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}]`;
+    document.querySelectorAll(selector).forEach(el => {
+        translatable.push({
+            key: el.dataset[dataName],
+            english: el.getAttribute(attribute),
+            set: v => el.setAttribute(attribute, v)
+        });
+    });
+});
+
+const isHome = location.pathname === '/' || location.pathname === '/index.html';
+if (isHome) translatable.push({ key: 'page.title', english: document.title, set: v => { document.title = v; } });
+
+const currentLang = () => document.documentElement.lang;
+
+function applyLanguage(lang) {
+    document.documentElement.lang = lang;
+    translatable.forEach(item => {
+        item.set(lang === 'fr' && FR[item.key] ? FR[item.key] : item.english);
+    });
+    document.querySelectorAll('.post-meta time').forEach(el => {
+        el.textContent = new Date(el.dateTime + 'T00:00:00Z').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB',
+            { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.setLang === lang));
+    });
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(button => {
+    button.addEventListener('click', () => {
+        const lang = button.dataset.setLang;
+        if (lang === currentLang()) return;
+        try { localStorage.setItem('lang', lang); } catch (e) { /* private mode: not remembered */ }
+
+        // A post with a translation: open the other version instead.
+        const translatedPost = document.body.dataset.altUrl;
+        if (translatedPost) {
+            location.href = translatedPost;
+            return;
+        }
+        applyLanguage(lang);
+        restartTyping();
+    });
+});
+
+applyLanguage(currentLang());
+
 
 /* -----------------------------------
      LOADER
@@ -40,19 +81,20 @@ window.addEventListener('load', () => {
 /* -----------------------------------
      TYPING EFFECT
 ----------------------------------- */
-const titles = [
-    'Computer Science Student',
-    'Aspiring Data Scientist',
-    'Software Engineering Enthusiast'
-];
+const titlesByLang = {
+    en: ['Computer Science Student', 'Aspiring Data Scientist', 'Software Engineering Enthusiast'],
+    fr: ['Étudiant en informatique', 'Futur data scientist', 'Passionné de génie logiciel']
+};
 
 let titleIndex = 0;
 let charIndex = 0;
 let deleting = false;
+let typingTimer;
 const typingElement = document.getElementById('typing');
 
 function typeEffect() {
     if (!typingElement) return;
+    const titles = titlesByLang[currentLang()];
     const currentTitle = titles[titleIndex];
 
     if (!deleting) {
@@ -61,7 +103,7 @@ function typeEffect() {
 
         if (charIndex === currentTitle.length) {
             deleting = true;
-            setTimeout(typeEffect, 1500);
+            typingTimer = setTimeout(typeEffect, 1500);
             return;
         }
     } else {
@@ -75,27 +117,18 @@ function typeEffect() {
         }
     }
 
-    setTimeout(typeEffect, deleting ? 70 : 120);
+    typingTimer = setTimeout(typeEffect, deleting ? 70 : 120);
+}
+
+function restartTyping() {
+    clearTimeout(typingTimer);
+    titleIndex = 0;
+    charIndex = 0;
+    deleting = false;
+    typeEffect();
 }
 
 typeEffect();
-
-
-/* -----------------------------------
-     MOBILE MENU
------------------------------------ */
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
-
-if (hamburger && navLinks) {
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => navLinks.classList.remove('active'));
-    });
-}
 
 
 /* -----------------------------------
@@ -201,7 +234,7 @@ if (form) {
         // Valid: the form's mailto action opens the visitor's email app
         if (!valid) {
             e.preventDefault();
-            alert('Please fill all fields.');
+            alert(currentLang() === 'fr' ? 'Merci de remplir tous les champs.' : 'Please fill all fields.');
         }
     });
 }
@@ -210,23 +243,28 @@ if (form) {
 /* -----------------------------------
      SMOOTH NAVBAR HIGHLIGHT
 ----------------------------------- */
-const sections = document.querySelectorAll('section');
-const navItems = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-links a, .tabbar a');
 
-window.addEventListener('scroll', () => {
-    let current = '';
+function highlightNav() {
+    if (!sections.length) return;   // blog pages: the Blog link is already marked
+    let current = 'home';
 
     sections.forEach(section => {
-        const top = section.offsetTop - 150;
-        const height = section.offsetHeight;
-        if (pageYOffset >= top && pageYOffset < top + height) current = section.id;
+        if (window.scrollY >= section.offsetTop - 150) current = section.id;
     });
 
     navItems.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        // data-sections: one link can stand for several sections (phone tab bar)
+        const covers = link.dataset.sections
+            ? link.dataset.sections.split(' ').includes(current)
+            : link.getAttribute('href').endsWith(`#${current}`);
+        link.classList.toggle('active', covers);
     });
-}, { passive: true });
+}
+
+window.addEventListener('scroll', highlightNav, { passive: true });
+highlightNav();
 
 
 /* -----------------------------------
@@ -234,5 +272,3 @@ window.addEventListener('scroll', () => {
 ----------------------------------- */
 const profile = document.querySelector('.profile-container');
 if (profile) profile.classList.add('float');
-
-
